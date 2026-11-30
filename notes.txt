@@ -7,5 +7,3 @@ web portal pull check
 push  check
 
 Testing out feature branches in Git!
-
-Work in progress - do not commit yet
