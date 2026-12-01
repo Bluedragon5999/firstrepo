@@ -1,0 +1,21 @@
+name: Repository Health Check
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  verify-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      - name: Verify index.html exists
+        run: |
+          if [ -f "index.html" ]; then
+            echo "Success: index.html found!"
+          else
+            echo "Error: index.html is missing!"
+            exit 1
+          fi
